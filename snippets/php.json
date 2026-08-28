@@ -1,0 +1,64 @@
+{
+	"Constructor with promoted properties": {
+		"prefix": "ctor-promoted",
+		"body": [
+			"public function __construct(",
+			"\tprivate readonly ${1:Type} \\$${2:name},",
+			"\t$0",
+			") {",
+			"}"
+		],
+		"description": "PHP 8 constructor with promoted readonly properties"
+	},
+	"Try/Catch": {
+		"prefix": "try",
+		"body": ["try {", "\t$1", "} catch (\\${2:\\\\Throwable} \\$${3:e}) {", "\t$0", "}"],
+		"description": "try/catch block"
+	},
+	"Match expression": {
+		"prefix": "match",
+		"body": ["match (${1:\\$value}) {", "\t${2:1} => ${3:'one'},", "\tdefault => ${0:null},", "};"],
+		"description": "PHP 8 match expression"
+	},
+	"Foreach": {
+		"prefix": "foreach",
+		"body": ["foreach (\\$${1:items} as \\$${2:item}) {", "\t$0", "}"],
+		"description": "foreach loop"
+	},
+	"Foreach with key": {
+		"prefix": "foreachkv",
+		"body": ["foreach (\\$${1:items} as \\$${2:key} => \\$${3:value}) {", "\t$0", "}"],
+		"description": "foreach loop with key => value"
+	},
+	"PHPUnit test method": {
+		"prefix": "phpunit-test",
+		"body": [
+			"public function test${1:DoesSomething}(): void",
+			"{",
+			"\t$0",
+			"\t\\$this->assertSame(${2:expected}, ${3:actual});",
+			"}"
+		],
+		"description": "PHPUnit test method skeleton"
+	},
+	"Enum with backed values": {
+		"prefix": "enum-backed",
+		"body": ["enum ${1:Status}: ${2|string,int|}", "{", "\tcase ${3:Active} = ${4:'active'};", "\t$0", "}"],
+		"description": "Backed enum skeleton"
+	},
+	"Interface method declaration": {
+		"prefix": "iface-method",
+		"body": ["public function ${1:name}(${2:}): ${3:void};"],
+		"description": "Interface method signature"
+	},
+	"Readonly class property": {
+		"prefix": "prop-readonly",
+		"body": ["private readonly ${1:Type} \\$${2:name};"],
+		"description": "Typed readonly property"
+	},
+	"Array map with arrow function": {
+		"prefix": "array-map-fn",
+		"body": ["array_map(fn (${1:\\$item}) => ${0:\\$item}, \\$${2:items})"],
+		"description": "array_map with an arrow function"
+	}
+}

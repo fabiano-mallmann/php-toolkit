@@ -1,0 +1,408 @@
+{
+  "name": "php-toolkit",
+  "displayName": "PHP Toolkit",
+  "description": "All-in-one PHP tooling for VS Code: lint, PHPDoc generation, namespace resolving, XDebug and more.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabiano-mallmann/php-toolkit.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onLanguage:php",
+    "onDebugResolve:php-toolkit"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "phptoolkit.generateDocBlock",
+        "title": "PHP Toolkit: Generate PHPDoc Block"
+      },
+      {
+        "command": "phptoolkit.lintFile",
+        "title": "PHP Toolkit: Lint Current File"
+      },
+      {
+        "command": "phptoolkit.importClass",
+        "title": "PHP Toolkit: Import Class Under Cursor"
+      },
+      {
+        "command": "phptoolkit.importAll",
+        "title": "PHP Toolkit: Import All Unresolved Classes"
+      },
+      {
+        "command": "phptoolkit.sortUses",
+        "title": "PHP Toolkit: Sort Use Statements"
+      },
+      {
+        "command": "phptoolkit.generateConstructor",
+        "title": "PHP Toolkit: Generate Constructor from Properties"
+      },
+      {
+        "command": "phptoolkit.generateAccessors",
+        "title": "PHP Toolkit: Generate Getters/Setters"
+      },
+      {
+        "command": "phptoolkit.implementMissingMethods",
+        "title": "PHP Toolkit: Implement Missing Interface/Abstract Methods"
+      },
+      {
+        "command": "phptoolkit.composerRunScript",
+        "title": "PHP Toolkit: Run Composer Script"
+      },
+      {
+        "command": "phptoolkit.composerRequire",
+        "title": "PHP Toolkit: Composer Require"
+      },
+      {
+        "command": "phptoolkit.newClass",
+        "title": "PHP Toolkit: New PHP Class/Interface/Trait/Enum"
+      },
+      {
+        "command": "phptoolkit.extractInterface",
+        "title": "PHP Toolkit: Extract Interface from Class"
+      },
+      {
+        "command": "phptoolkit.runConsoleCommand",
+        "title": "PHP Toolkit: Run Console Command (Artisan/Symfony)"
+      },
+      {
+        "command": "phptoolkit.toggleStrictTypes",
+        "title": "PHP Toolkit: Toggle declare(strict_types=1)"
+      },
+      {
+        "command": "phptoolkit.generateDocBlocksForFile",
+        "title": "PHP Toolkit: Generate PHPDoc Blocks for Entire File"
+      },
+      {
+        "command": "phptoolkit.openXdebugProfile",
+        "title": "PHP Toolkit: Open Xdebug Profile (Cachegrind)..."
+      },
+      {
+        "command": "phptoolkit.profileScript",
+        "title": "PHP Toolkit: Profile Current PHP Script"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "phptoolkit.newClass",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        },
+        {
+          "command": "phptoolkit.openXdebugProfile",
+          "when": "resourceFilename =~ /^cachegrind\\.out\\./",
+          "group": "navigation"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "php",
+        "path": "./snippets/php.json"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "phptoolkit.generateDocBlock",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d",
+        "when": "editorTextFocus && editorLangId == php"
+      },
+      {
+        "command": "phptoolkit.importClass",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "editorTextFocus && editorLangId == php"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "php"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "php-toolkit",
+        "label": "PHP Toolkit (Xdebug)",
+        "languages": ["php"],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "port": {
+                "type": "number",
+                "default": 9003,
+                "description": "Porta TCP em que o Xdebug deve se conectar (xdebug.client_port)."
+              },
+              "program": {
+                "type": "string",
+                "description": "Script PHP a executar via CLI. Se omitido (e sem `serve`), apenas escuta conexões (útil para servidores web)."
+              },
+              "serve": {
+                "type": "object",
+                "description": "Sobe o servidor embutido do PHP (`php -S`) com Xdebug habilitado, servindo `docroot`.",
+                "properties": {
+                  "docroot": { "type": "string", "description": "Diretório raiz servido (document root)." },
+                  "port": { "type": "number", "default": 8080, "description": "Porta HTTP do servidor embutido." },
+                  "router": { "type": "string", "description": "Script de roteamento opcional (router.php)." }
+                }
+              },
+              "runtimeExecutable": {
+                "type": "string",
+                "default": "php",
+                "description": "Executável PHP usado para rodar `program`."
+              },
+              "runtimeArgs": {
+                "type": "array",
+                "default": [],
+                "description": "Argumentos extras passados ao executável PHP antes do script."
+              },
+              "args": {
+                "type": "array",
+                "default": [],
+                "description": "Argumentos passados ao script PHP."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Diretório de trabalho do processo PHP."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              },
+              "pathMappings": {
+                "type": "array",
+                "default": [],
+                "description": "Mapeamento entre caminhos do servidor (Xdebug) e locais, para Docker/remoto."
+              },
+              "log": {
+                "type": "boolean",
+                "default": false,
+                "description": "Loga mensagens DBGp no Debug Console."
+              }
+            }
+          },
+          "attach": {
+            "properties": {
+              "port": {
+                "type": "number",
+                "default": 9003
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": false
+              },
+              "pathMappings": {
+                "type": "array",
+                "default": []
+              },
+              "log": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "Listen for Xdebug",
+            "type": "php-toolkit",
+            "request": "attach",
+            "port": 9003
+          },
+          {
+            "name": "Launch PHP script",
+            "type": "php-toolkit",
+            "request": "launch",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "port": 9003
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "PHP Toolkit: Listen for Xdebug",
+            "description": "Escuta conexões do Xdebug (servidor web) na porta 9003.",
+            "body": {
+              "name": "Listen for Xdebug",
+              "type": "php-toolkit",
+              "request": "attach",
+              "port": 9003
+            }
+          },
+          {
+            "label": "PHP Toolkit: Launch PHP script",
+            "description": "Executa um script PHP via CLI com Xdebug habilitado.",
+            "body": {
+              "name": "Launch PHP script",
+              "type": "php-toolkit",
+              "request": "launch",
+              "program": "^\"\\${file}\"",
+              "cwd": "^\"\\${workspaceFolder}\"",
+              "port": 9003
+            }
+          },
+          {
+            "label": "PHP Toolkit: Launch built-in PHP server",
+            "description": "Sobe `php -S` com Xdebug habilitado servindo o workspace.",
+            "body": {
+              "name": "Launch built-in PHP server",
+              "type": "php-toolkit",
+              "request": "launch",
+              "serve": {
+                "docroot": "^\"\\${workspaceFolder}\"",
+                "port": 8080
+              },
+              "port": 9003
+            }
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "PHP Toolkit",
+      "properties": {
+        "phptoolkit.executablePath": {
+          "type": "string",
+          "default": "php",
+          "description": "Path to the PHP executable used for linting and other CLI-backed features."
+        },
+        "phptoolkit.lint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable syntax linting via `php -l`."
+        },
+        "phptoolkit.lint.onType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Re-lint on every edit (debounced). When disabled, linting only runs on save/open."
+        },
+        "phptoolkit.lint.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "description": "Milliseconds to wait after the last edit before re-linting."
+        },
+        "phptoolkit.phpdoc.autoTrigger": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically expand a PHPDoc block when typing /** followed by Enter above a function, method, class or property."
+        },
+        "phptoolkit.phpunit.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Discover PHPUnit tests and show them in the Test Explorer."
+        },
+        "phptoolkit.phpunit.phpunitPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the phpunit script (e.g. vendor/bin/phpunit). Leave empty to auto-detect vendor/bin/phpunit, falling back to a global `phpunit` on PATH."
+        },
+        "phptoolkit.phpunit.args": {
+          "type": "array",
+          "default": [],
+          "description": "Extra arguments appended to every phpunit invocation."
+        },
+        "phptoolkit.phpunit.testFilePattern": {
+          "type": "string",
+          "default": "**/*Test.php",
+          "description": "Glob used to discover PHPUnit test files."
+        },
+        "phptoolkit.phpcs.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable PHP_CodeSniffer diagnostics."
+        },
+        "phptoolkit.phpcs.standard": {
+          "type": "string",
+          "default": "",
+          "description": "Coding standard passed as --standard (e.g. PSR12). Leave empty to use the project's phpcs.xml."
+        },
+        "phptoolkit.phpcs.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the phpcs script. Leave empty to auto-detect vendor/bin/phpcs, falling back to a global `phpcs` on PATH."
+        },
+        "phptoolkit.phpstan.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable PHPStan diagnostics (runs on save; needs a saved file with project autoloading)."
+        },
+        "phptoolkit.phpstan.level": {
+          "type": "string",
+          "default": "",
+          "description": "PHPStan --level. Leave empty to use the project's phpstan.neon."
+        },
+        "phptoolkit.phpstan.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the phpstan script. Leave empty to auto-detect vendor/bin/phpstan, falling back to a global `phpstan` on PATH."
+        },
+        "phptoolkit.csFixer.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable formatting PHP files with php-cs-fixer (Format Document)."
+        },
+        "phptoolkit.csFixer.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the php-cs-fixer script. Leave empty to auto-detect vendor/bin/php-cs-fixer, falling back to a global `php-cs-fixer` on PATH."
+        },
+        "phptoolkit.csFixer.rules": {
+          "type": "string",
+          "default": "@PSR12",
+          "description": "Rule set passed as --rules when the project has no .php-cs-fixer(.dist).php config file."
+        },
+        "phptoolkit.psr4Check.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn when a file's `namespace` doesn't match composer.json's PSR-4 autoload map."
+        },
+        "phptoolkit.composer.packagistCompletion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Autocomplete package names from packagist.org while editing require/require-dev in composer.json (makes network requests)."
+        },
+        "phptoolkit.env.enable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Warn when env('KEY') in PHP code references a key missing from .env/.env.example."
+        },
+        "phptoolkit.profiler.outputDir": {
+          "type": "string",
+          "default": "",
+          "description": "Directory where 'Profile Current PHP Script' writes cachegrind.out.* files. Leave empty to use a fresh temp directory per run."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "vscode:prepublish": "npm run check-types && npm run package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "@vscode/debugadapter": "^1.68.0",
+    "@vscode/debugprotocol": "^1.68.0",
+    "fast-xml-parser": "^5.11.1"
+  }
+}

@@ -3,8 +3,7 @@
   "displayName": "PHP Toolkit",
   "description": "All-in-one PHP tooling for VS Code: lint, PHPDoc generation, namespace resolving, XDebug and more.",
   "version": "0.1.0",
-  "publisher": "local",
-  "private": true,
+  "publisher": "devfabs",
   "license": "MIT",
   "repository": {
     "type": "git",
